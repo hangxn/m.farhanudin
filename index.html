@@ -3,24 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
-<title>M. Farhanudin — Portofolio Efek Web</title>
+<title>Muhamad Farhanudin — Web Game, Android & AI</title>
 <meta name="description" content="Portofolio kedua Muhamad Farhanudin dari Bogor: web game, Android, dan AI tools, dibangun dengan 10 efek web interaktif.">
 <meta name="theme-color" content="#f2ede3">
-<meta property="og:title" content="M. Farhanudin — Portofolio Efek Web">
-<meta property="og:description" content="Web game, Android, AI tools. Sepuluh efek, satu halaman.">
+<meta property="og:title" content="Muhamad Farhanudin — Web Game, Android & AI">
+<meta property="og:description" content="Enam proyek, satu galeri interaktif. Dibuat Farhan di Bogor.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hangxn.github.io/m.farhanudin/">
 <meta property="og:image" content="https://hangxn.github.io/m.farhanudin/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="M. Farhanudin — Portofolio Efek Web">
-<meta name="twitter:description" content="Web game, Android, AI tools. Sepuluh efek, satu halaman.">
+<meta name="twitter:title" content="Muhamad Farhanudin — Web Game, Android & AI">
+<meta name="twitter:description" content="Enam proyek, satu galeri interaktif. Dibuat Farhan di Bogor.">
 <meta name="twitter:image" content="https://hangxn.github.io/m.farhanudin/assets/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141310'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='900' fill='%23c6f24e' text-anchor='middle'%3EMF%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/anton400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/farhan.webp" as="image">
 <style>
 :root{
   --paper:#f2ede3; --ink:#141310; --cobalt:#2438ff; --orange:#ff5a1f; --lime:#c6f24e;
@@ -833,6 +832,7 @@ body.dark .dock-pill{background:#ffffff}
   .navlinks,.navlinks>*{transition:none}
 }
 </style>
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
 <div class="mega-backdrop" id="megaBackdrop" aria-hidden="true"></div>
@@ -855,41 +855,41 @@ body.dark .dock-pill{background:#ffffff}
 
 <header class="hero" id="atas">
   <div class="wrap">
+<div class="poster-copy">
+  <div class="byline"><i></i> Developer · Bogor, ID <time id="wib"></time></div>
     <h1 class="magnetic" id="magnetic" aria-label="Muhamad Farhanudin">
-      <span class="row" data-text="MUHAMAD"></span>
-      <span class="row" data-text="FARHANUDIN"></span>
+      <span class="row" data-text="MUHAMAD">MUHAMAD</span>
+      <span class="row" data-text="FARHANUDIN">FARHANUDIN</span>
     </h1>
     <div class="flapline" aria-live="off">
-      <span>Saya membangun</span>
+      <span>Saya bikin</span>
       <span class="flaps" id="flaps" aria-label="web game, Android, AI tools, website"></span>
     </div>
-    <div class="hero-grid">
-      <div>
-        <p class="lead">Halo, saya Farhan. Saya nggak mulai dari jurusan IT, saya belajar sendiri, kebanyakan malam hari. Sekarang saya bikin web game, aplikasi Android, dan tools AI, lalu saya rilis beneran sampai bisa dibuka orang.</p>
-        <div class="cta">
-          <a class="btn solid" href="#project">Lihat project</a>
-          <a class="btn ghost" href="#kontak-cepat">Kontak saya</a>
-        </div>
-        <div class="hero-actions">
+    <p class="lead">Halo, saya Farhan. Saya belajar ngoding sendiri, biasanya malam hari. Dari eksperimen malam hari, lahirlah game, aplikasi Android, dan alat AI yang bisa kamu coba.</p>
+  <div class="cta"><a class="btn solid" href="#project">Lihat proyek <span>↓</span></a><button id="showcase" class="btn ghost" type="button" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1L15 8 3 15Z"/></svg> Galeri cepat</button></div>
+</div>
+<div class="print">
+ <figure class="hero-photo" id="printArt">
+  <div class="sunburst"></div>
+  <img src="assets/farhan.webp" alt="Muhamad Farhanudin" width="760" height="1013" fetchpriority="high">
+  <svg class="inklines" viewBox="0 0 400 440" aria-hidden="true" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M45 138Q34 77 91 66Q128 62 100 93Q65 109 80 55M62 67L81 51 92 70M310 122L319 88M330 134L356 106M342 152L370 146"/>
+   <path fill="var(--flash)" stroke="#131311" d="M58 224L68 254 98 264 68 274 58 304 48 274 18 264 48 254ZM334 188L341 207 360 214 341 221 334 240 327 221 308 214 327 207Z"/>
+  </svg>
+  <figcaption>MF / <span id="edition">01</span></figcaption>
+ </figure>
+ <svg class="sticker" viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="51" fill="var(--flash)" stroke="#171614" stroke-width="4"/><g fill="none" stroke="#171614" stroke-width="6" stroke-linecap="round"><path d="M22 59Q55 112 88 59M38 32V47M72 32V47"/></g></svg>
+ <button type="button" id="remix" aria-label="Ganti gaya poster"><span aria-hidden="true">⟳</span> Remix foto</button>
+</div>
+<div class="credits"><a href="#efek">↓ &nbsp; Jelajahi efek</a><div class="hero-actions">
           <button class="ui-pill" id="likeBtn" type="button" aria-label="Suka portofolio ini">
             <svg width="19" height="19" viewBox="0 0 48 48"><path class="stroke heart-ic" d="M24 39S9 29.5 9 18.6C9 13 13 9.5 17.6 9.5c2.8 0 5.2 1.5 6.4 3.7 1.2-2.2 3.6-3.7 6.4-3.7C35 9.5 39 13 39 18.6 39 29.5 24 39 24 39Z"/></svg>
             <span class="like-count">128</span>
           </button>
           <button class="ui-pill" id="followBtn" type="button"><span class="follow-label">＋ Follow GitHub</span></button>
         </div>
-        <p class="hint">Dekatkan kursor atau jari ke nama saya. Hurufnya kabur.</p>
-      </div>
-      <figure class="hero-photo">
-        <img src="assets/farhan.webp" alt="Foto Muhamad Farhanudin" width="760" height="1013">
-        <figcaption>M. Farhanudin · Bogor</figcaption>
-      </figure>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>6</b><span>Project live</span></div>
-      <div class="stat"><b>10</b><span>Efek di halaman ini</span></div>
-      <div class="stat"><b>2020</b><span>Mulai kerja</span></div>
-    </div>
-  </div>
+        </div>
+</div>
 </header>
 
 <div class="marquee"><div class="marquee-track" id="marquee" aria-hidden="true"></div><button class="marquee-btn" id="marqueeBtn" type="button" aria-label="Jeda marquee">❚❚</button></div>
@@ -1253,13 +1253,14 @@ function magLoop(){
     if(Math.abs(L.vx)+Math.abs(L.vy)+Math.abs(tx-L.x)+Math.abs(ty-L.y)>0.08)moving=true;
     L.el.style.transform=`translate(${L.x.toFixed(1)}px,${L.y.toFixed(1)}px) rotate(${(L.x*0.08).toFixed(2)}deg)`;
   }
-  if(moving||magPointer)requestAnimationFrame(magLoop);else magRunning=false;
+  if(moving)requestAnimationFrame(magLoop);else magRunning=false;
 }
 function magWake(){if(!magRunning&&!reduced){magRunning=true;requestAnimationFrame(magLoop)}}
 const hero=document.querySelector(".hero");
 hero.addEventListener("pointermove",e=>{magPointer={x:e.clientX,y:e.clientY};magWake()});
 hero.addEventListener("pointerleave",()=>{magPointer=null;magWake()});
 
+hero.addEventListener("pointercancel",()=>{magPointer=null;magWake()});
 /* 10 split-flap */
 const flapWords=["WEB GAME","ANDROID ","AI TOOLS","WEBSITE "];
 const flapBox=document.getElementById("flaps");
@@ -1852,21 +1853,6 @@ refreshBtn.addEventListener("click",()=>{
   logoCover();
   var brand=document.querySelector(".brand");
   if(brand) brand.addEventListener("click",logoCover);
-  /* 2 Blue Scribble di hero */
-  var heroWrap=document.querySelector(".hero .wrap");
-  if(heroWrap){
-    var sc=document.createElementNS("http://www.w3.org/2000/svg","svg");
-    sc.setAttribute("class","scribble"); sc.setAttribute("viewBox","0 0 520 120"); sc.setAttribute("preserveAspectRatio","none");
-    sc.setAttribute("aria-hidden","true");
-    var flap=document.querySelector(".flapline");
-    var topPx=flap?Math.max(0,flap.offsetTop+flap.offsetHeight-8):180;
-    sc.style.cssText="left:-8px;top:"+topPx+"px;width:min(560px,86vw);height:52px";
-    var sp=document.createElementNS("http://www.w3.org/2000/svg","path");
-    sp.setAttribute("d","M14 78 C120 30 300 108 430 52 C480 30 505 44 498 66 C492 86 430 92 360 88 M30 102 C160 84 340 104 500 84");
-    sc.appendChild(sp);
-    heroWrap.appendChild(sc);
-    requestAnimationFrame(function(){ sc.classList.add("draw"); });
-  }
   /* 1 Bending Images ikut pointer (mouse + sentuh ringan) */
   function bend(el,maxDeg){
     if(!el) return;
@@ -2126,5 +2112,12 @@ refreshBtn.addEventListener("click",()=>{
   spy(); setTimeout(spy,400); setTimeout(function(){ movePill(dock.querySelector("a.act")); },900);
 })();
 </script>
+<dialog id="reel" aria-labelledby="reelTitle">
+ <div class="reel-top"><span>PROYEK / <b id="position"></b></span><button aria-label="Tutup galeri" id="exitReel" autofocus>×</button></div>
+ <img id="preview" alt="">
+ <div class="reel-info" aria-live="polite"><h2 id="reelTitle"></h2><p id="summary"></p></div>
+ <div class="reel-bottom"><button aria-label="Sebelumnya" id="prevReel">←</button><button aria-label="Berikutnya" id="nextReel">→</button><a id="visit" target="_blank" rel="noopener">Buka proyek ↗</a></div>
+</dialog>
+<script src="studio.js"></script>
 </body>
 </html>

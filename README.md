@@ -1,4 +1,6 @@
-# M. Farhanudin — Portofolio Kedua
+# Muhamad Farhanudin — Poster interaktif
+
+Untuk hosting, unggah index.html, studio.css, studio.js dan folder assets bersama-sama. Gunakan HTTPS atau localhost untuk API browser dan efek canvas. Galeri cepat mengambil konten dari enam kartu proyek. Geser gambar atau gunakan tombol panah. Remix foto mengganti gaya poster. Font tersimpan lokal; lisensi OFL ada di assets. Tautan proyek membutuhkan internet.
 
 Portofolio kedua Muhamad Farhanudin (Bogor), terpisah dari portofolio pertama di
 [hangxn.github.io](https://hangxn.github.io/). Halaman ini dibangun memakai 10 efek web:
@@ -24,5 +26,3 @@ gravitasi, search project, segmented Grid/List, stepper ukuran teks, bookmark
 project, Copy email, Download kontak (vCard), kirim pesan + Remember draft,
 Thumbs Up, Notify, dan Reset.
 
-Satu file `index.html` + folder `assets/`, tanpa build step. Buka langsung atau
-serve folder ini. Live: https://hangxn.github.io/m.farhanudin/
