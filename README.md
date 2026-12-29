@@ -14,8 +14,9 @@ Portofolio kedua Muhamad Farhanudin (Bogor), terpisah dari portofolio pertama di
 9. **Infinite Zoom** — section bersarang yang di-zoom masuk sampai kontak
 10. **Split-Flap Headline** — kata berganti seperti papan keberangkatan
 
-Warna hitam-putih menyesuaikan mode: terang = putih, gelap = hitam, termasuk
-background foto dan semua aset efek. Mode tersimpan di browser.
+Mode terang penuh warna (krem, cobalt, oranye, lime) yang enak dilihat;
+mode gelap hitam-putih murni, termasuk background foto dan semua aset efek.
+Mode tersimpan di browser.
 
 Tombol micro-interactions dipakai sebagai kontrol asli website: switch mode
 gelap, menu hamburger, Like, Follow GitHub, play/pause marquee, slider
