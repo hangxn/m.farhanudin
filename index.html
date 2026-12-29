@@ -595,6 +595,59 @@ body:not(.dark) ::selection{background:var(--lime);color:var(--ink)}
 
 .ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
 .ba-after,.ba-before{padding:0}
+
+/* ===== motion-pack-v1: 7 motion menyatu ===== */
+/* 1 Bending Images: foto hero + thumb project melengkung 3D ikut pointer */
+.hero-photo{transform:perspective(900px) rotate(1.6deg) rotateX(var(--bendX,0deg)) rotateY(var(--bendY,0deg));transition:transform .55s cubic-bezier(.22,1,.36,1);will-change:transform}
+.hero-photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,var(--sheen,0)) 50%,transparent 70%);transition:opacity .3s}
+.card .thumb{transform:perspective(800px) rotateX(var(--bendX,0deg)) rotateY(var(--bendY,0deg));transition:transform .55s cubic-bezier(.22,1,.36,1)}
+/* 2 Blue Scribble: coretan spidol 12fps di hero */
+.scribble{position:absolute;pointer-events:none;z-index:2;overflow:visible}
+.scribble path{fill:none;stroke:#0066ff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2200;stroke-dashoffset:2200}
+body.dark .scribble path{stroke:#ffffff}
+.scribble.draw path{animation:scribble-draw 1.1s steps(14) .55s forwards,scribble-boil .42s steps(3) infinite}
+@keyframes scribble-draw{to{stroke-dashoffset:0}}
+@keyframes scribble-boil{0%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(1.5px,-1px) rotate(.25deg)}66%{transform:translate(-1px,1.5px) rotate(-.25deg)}100%{transform:translate(0,0) rotate(0deg)}}
+.hero .wrap{position:relative}
+/* 3 Clip Reveal: heading/panel muncul hard-edge dari bawah, tanpa fade */
+.reveal.clip-reveal{opacity:1;transform:none;clip-path:inset(100% 0 0 0);transition:clip-path .65s cubic-bezier(.22,1,.36,1)}
+.reveal.clip-reveal.in{clip-path:inset(0 0 0 0)}
+/* 6 Diagonal Clip Reveal: kartu project terpotong miring 45deg */
+.reveal.diag-reveal{opacity:1;transform:none;clip-path:polygon(0 100%,0 100%,0 100%,0 100%);transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.reveal.diag-reveal.in{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.projects .card:nth-child(2n){transition-delay:.07s}
+/* 4 Fade and Sweep: sapuan cahaya pas ganti tema */
+.sweep{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.55) 48%,rgba(198,242,78,.35) 55%,transparent 80%);transform:translateX(-110%)}
+body.dark .sweep{background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.35) 50%,transparent 80%)}
+.sweep.go{animation:sweep-go .7s cubic-bezier(.4,0,.2,1)}
+@keyframes sweep-go{0%{opacity:0;transform:translateX(-110%)}25%{opacity:1}100%{opacity:0;transform:translateX(110%)}}
+/* 5 Color Stack: 3 panel warna pas navigasi antar section */
+.stack-wrap{position:fixed;inset:0;z-index:140;pointer-events:none;visibility:hidden}
+.stack-wrap.go{visibility:visible}
+.stack-panel{position:absolute;inset:0;transform:translateX(-101%)}
+.stack-panel.p1{background:var(--cobalt)} .stack-panel.p2{background:var(--orange)} .stack-panel.p3{background:#ffffff}
+body.dark .stack-panel.p1{background:#ffffff} body.dark .stack-panel.p2{background:#777777} body.dark .stack-panel.p3{background:#000000}
+.stack-wrap.go .stack-panel{animation:stack-go .72s cubic-bezier(.75,0,.2,1) both}
+.stack-wrap.go .p2{animation-delay:.07s}.stack-wrap.go .p3{animation-delay:.14s}
+@keyframes stack-go{0%{transform:translateX(-101%)}45%,58%{transform:translateX(0)}100%{transform:translateX(101%)}}
+/* 7 Logo Cover: logo MF membesar nutup layar pas load, lalu menyusut */
+.logo-cover{position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none;background:transparent}
+.logo-cover .lc-logo{font-family:var(--display);font-weight:900;font-size:clamp(4rem,14vw,9rem);letter-spacing:-.04em;color:var(--paper);background:var(--ink);border-radius:28px;padding:.08em .28em;transform:scale(.2);opacity:0}
+.logo-cover .lc-logo b{color:var(--lime)}
+body.dark .logo-cover .lc-logo{background:#ffffff;color:#000000}
+body.dark .logo-cover .lc-logo b{color:#000000}
+.logo-cover.go{animation:lc-bg 1.05s cubic-bezier(.7,0,.2,1) both}
+.logo-cover.go .lc-logo{animation:lc-logo 1.05s cubic-bezier(.7,0,.2,1) both}
+@keyframes lc-bg{0%,55%{background:transparent}62%,78%{background:var(--ink)}100%{background:transparent}}
+body.dark .logo-cover.go{animation-name:lc-bg-dark}
+@keyframes lc-bg-dark{0%,55%{background:transparent}62%,78%{background:#ffffff}100%{background:transparent}}
+@keyframes lc-logo{0%{transform:scale(.2);opacity:0}18%{opacity:1}58%{transform:scale(7);opacity:1}78%{transform:scale(7);opacity:1}100%{transform:scale(.9);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .hero-photo,.card .thumb{transition:none;transform:none}
+  .scribble{display:none}
+  .reveal.clip-reveal,.reveal.diag-reveal{clip-path:none;transition:none}
+  .sweep,.stack-wrap,.logo-cover{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -1574,6 +1627,87 @@ refreshBtn.addEventListener("click",()=>{
   setTimeout(()=>refreshBtn.classList.remove("spin"),750);
 });
 
+
+/* ===== motion-pack-v1 ===== */
+(function(){
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* 3+6: tandai reveal jadi clip / diagonal (IO lama yang nambah .in) */
+  document.querySelectorAll(".sec-head.reveal,.ba.reveal,.particle-box.reveal,.gravity-box.reveal,.toolbar.reveal,.timeline.reveal,.msg-box.reveal")
+    .forEach(function(el){ el.classList.add("clip-reveal"); });
+  document.querySelectorAll(".projects .card.reveal")
+    .forEach(function(el){ el.classList.add("diag-reveal"); });
+  var pending=[].slice.call(document.querySelectorAll(".clip-reveal,.diag-reveal"));
+  function checkReveals(){
+    pending=pending.filter(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<innerHeight*.92&&r.bottom>0){el.classList.add("in");return false}
+      return true;
+    });
+  }
+  addEventListener("scroll",checkReveals,{passive:true});
+  addEventListener("resize",checkReveals,{passive:true});
+  checkReveals(); setTimeout(checkReveals,600);
+  if (RM) return;
+  /* 7 Logo Cover pas load + klik brand */
+  var lc=document.createElement("div"); lc.className="logo-cover"; lc.setAttribute("aria-hidden","true");
+  lc.innerHTML='<div class="lc-logo">M<b>.</b>F</div>'; document.body.appendChild(lc);
+  function logoCover(){ lc.classList.remove("go"); void lc.offsetWidth; lc.classList.add("go");
+    setTimeout(function(){ lc.classList.remove("go"); },1150); }
+  logoCover();
+  var brand=document.querySelector(".brand");
+  if(brand) brand.addEventListener("click",logoCover);
+  /* 2 Blue Scribble di hero */
+  var heroWrap=document.querySelector(".hero .wrap");
+  if(heroWrap){
+    var sc=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    sc.setAttribute("class","scribble"); sc.setAttribute("viewBox","0 0 520 120"); sc.setAttribute("preserveAspectRatio","none");
+    sc.setAttribute("aria-hidden","true");
+    var flap=document.querySelector(".flapline");
+    var topPx=flap?Math.max(0,flap.offsetTop+flap.offsetHeight-8):180;
+    sc.style.cssText="left:-8px;top:"+topPx+"px;width:min(560px,86vw);height:52px";
+    var sp=document.createElementNS("http://www.w3.org/2000/svg","path");
+    sp.setAttribute("d","M14 78 C120 30 300 108 430 52 C480 30 505 44 498 66 C492 86 430 92 360 88 M30 102 C160 84 340 104 500 84");
+    sc.appendChild(sp);
+    heroWrap.appendChild(sc);
+    requestAnimationFrame(function(){ sc.classList.add("draw"); });
+  }
+  /* 1 Bending Images ikut pointer (mouse + sentuh ringan) */
+  function bend(el,maxDeg){
+    if(!el) return;
+    el.addEventListener("pointermove",function(e){
+      var r=el.getBoundingClientRect(); if(!r.width) return;
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      el.style.setProperty("--bendY",(x*maxDeg).toFixed(2)+"deg");
+      el.style.setProperty("--bendX",(-y*maxDeg).toFixed(2)+"deg");
+      el.style.setProperty("--sheen",(.10+Math.abs(x)*.22).toFixed(3));
+    },{passive:true});
+    el.addEventListener("pointerleave",function(){
+      el.style.setProperty("--bendX","0deg"); el.style.setProperty("--bendY","0deg");
+      el.style.setProperty("--sheen","0");
+    },{passive:true});
+  }
+  bend(document.querySelector(".hero-photo"),9);
+  document.querySelectorAll(".card .thumb").forEach(function(t){ bend(t,7); });
+  /* 4 Fade and Sweep pas ganti tema */
+  var sweep=document.createElement("div"); sweep.className="sweep"; sweep.setAttribute("aria-hidden","true");
+  document.body.appendChild(sweep);
+  var themeBtn=document.getElementById("themeBtn");
+  if(themeBtn) themeBtn.addEventListener("click",function(){
+    sweep.classList.remove("go"); void sweep.offsetWidth; sweep.classList.add("go");
+  });
+  /* 5 Color Stack pas navigasi anchor (nav + CTA), scroll tetap jalan */
+  var stack=document.createElement("div"); stack.className="stack-wrap"; stack.setAttribute("aria-hidden","true");
+  stack.innerHTML='<div class="stack-panel p1"></div><div class="stack-panel p2"></div><div class="stack-panel p3"></div>';
+  document.body.appendChild(stack);
+  var stackBusy=false;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click",function(){
+      if(stackBusy) return; stackBusy=true;
+      stack.classList.remove("go"); void stack.offsetWidth; stack.classList.add("go");
+      setTimeout(function(){ stack.classList.remove("go"); stackBusy=false; },950);
+    });
+  });
+})();
 })();
 </script>
 </body>
