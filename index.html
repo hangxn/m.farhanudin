@@ -734,15 +734,123 @@ body.dark .back-top{background:#ffffff;color:#000000;border-color:#ffffff;box-sh
   .dd-menu,.back-top{transition:none}
   .btn,.ui-pill,.chip-btn,.brand,.card,.card .go{transition:none}
 }
+
+/* ===== nav-pack-v1: morph dropdown, expanding header, reveal, drawer, bottom dock ===== */
+body{padding-bottom:104px}
+/* 3 Reveal Navigation: sembunyi scroll turun, muncul scroll naik, frosted */
+nav{transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s}
+nav.nav-hidden{transform:translateY(-140%);opacity:0;pointer-events:none}
+nav.scrolled .navlinks,nav.scrolled .brand,nav.scrolled .menu-btn,nav.scrolled .expand-btn{
+  box-shadow:0 14px 34px rgba(20,19,16,.20);backdrop-filter:blur(16px) saturate(1.3)}
+nav.scrolled .navlinks{border-color:var(--line)}
+/* 2 Expanding Header: tombol expand nempel brand + mega panel */
+.brand-wrap{display:inline-flex;align-items:stretch;gap:6px}
+.expand-btn{border:1px solid var(--line);background:var(--navbg);backdrop-filter:blur(10px);color:inherit;
+  border-radius:999px;width:44px;cursor:pointer;font-size:.95rem;display:grid;place-items:center;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s}
+.expand-btn:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+body.dark .expand-btn:hover{background:#ffffff;color:#000000}
+.expand-btn .ex-chev{display:inline-block;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.expand-btn[aria-expanded="true"] .ex-chev{transform:rotate(180deg)}
+.mega-backdrop{position:fixed;inset:0;z-index:55;background:rgba(20,19,16,.28);backdrop-filter:blur(5px);
+  opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.mega-backdrop.open{opacity:1;visibility:visible}
+.mega-panel{position:absolute;top:64px;left:0;right:0;background:var(--card);color:var(--ink);
+  border:2px solid var(--ink);border-radius:26px;padding:26px;box-shadow:10px 10px 0 var(--cobalt);
+  opacity:0;visibility:hidden;transform:translateY(-14px) scale(.985);transform-origin:top center;
+  clip-path:inset(0 0 100% 0);pointer-events:none;
+  transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1),clip-path .38s cubic-bezier(.22,1,.36,1),visibility .38s}
+body.dark .mega-panel{border-color:#ffffff;box-shadow:10px 10px 0 #ffffff}
+.mega-panel.open{opacity:1;visibility:visible;transform:none;clip-path:inset(0 0 0 0);pointer-events:auto}
+.mega-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mega-item{text-decoration:none;border:1.6px solid var(--line);border-radius:18px;padding:18px;display:block;color:inherit;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s,color .25s,border-color .25s}
+.mega-item:hover,.mega-item:focus-visible{background:var(--ink);color:var(--paper);transform:translateY(-3px);outline:none}
+body.dark .mega-item:hover,body.dark .mega-item:focus-visible{background:#ffffff;color:#000000}
+.mega-item b{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:1.05rem;display:block;margin-bottom:6px}
+.mega-item span{font-size:.88rem;opacity:.75;line-height:1.45;display:block}
+.mega-item small{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-bottom:10px}
+.mega-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:16px;
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media(max-width:860px){.mega-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.expand-btn{display:none}.mega-panel{display:none}}
+/* 1 Morphing Drop-down: satu container, tab Jelajah/Tautan, ukuran morph */
+.dd-menu{border-radius:28px;transform:translateY(-10px) scale(.82);transform-origin:top right;
+  transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1),border-radius .32s,visibility .32s,width .38s cubic-bezier(.22,1,.36,1),height .38s cubic-bezier(.22,1,.36,1)}
+.dd-menu.open{border-radius:18px;transform:none}
+.dd-tabs{display:flex;gap:4px;background:rgba(127,127,127,.14);border-radius:999px;padding:4px;margin-bottom:8px}
+.dd-tab{flex:1;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:.8rem;
+  padding:.42rem .7rem;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.dd-tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+body.dark .dd-tab[aria-selected="true"]{background:#ffffff;color:#000000}
+.dd-panels{display:grid}
+.dd-panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(14px);pointer-events:none;
+  transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}
+.dd-panel.active{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.dd-panel.from-left{transform:translateX(-14px)}
+.dd-panel.active.from-left{transform:none}
+/* 4 Morphing Drawer (mobile): trigger bulat morph jadi drawer, link stagger */
+@media(max-width:640px){
+  .navlinks{border-radius:999px;transform:translateY(-6px) scale(.35);transform-origin:top right;
+    transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .38s cubic-bezier(.22,1,.36,1),border-radius .38s}
+  .navlinks.open{border-radius:24px;transform:none}
+  .navlinks>*{opacity:0;transform:translateY(12px);transition:opacity .32s ease,transform .32s cubic-bezier(.22,1,.36,1)}
+  .navlinks.open>*{opacity:1;transform:none}
+  .navlinks.open>*:nth-child(1){transition-delay:.05s}.navlinks.open>*:nth-child(2){transition-delay:.10s}
+  .navlinks.open>*:nth-child(3){transition-delay:.15s}.navlinks.open>*:nth-child(4){transition-delay:.20s}
+  .navlinks.open>*:nth-child(5){transition-delay:.25s}.navlinks.open>*:nth-child(6){transition-delay:.30s}
+  .menu-btn{transition:transform .35s cubic-bezier(.3,1.4,.4,1),background .25s,color .25s}
+  .menu-btn.on{background:var(--ink);color:var(--paper);transform:rotate(90deg) scale(1.05)}
+  body.dark .menu-btn.on{background:#ffffff;color:#000000}
+}
+/* 5 Bottom Bar dock + active pill meluncur */
+.dock{position:fixed;top:auto;right:auto;left:50%;bottom:16px;transform:translateX(-50%);z-index:110;display:flex;gap:2px;justify-content:center;
+  background:var(--navbg);backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);
+  border-radius:999px;padding:6px;box-shadow:0 18px 44px rgba(20,19,16,.28);max-width:calc(100vw - 24px)}
+.dock-pill{position:absolute;top:6px;left:0;height:calc(100% - 12px);background:var(--lime);border-radius:999px;z-index:0;
+  transition:transform .45s cubic-bezier(.3,1.25,.4,1),width .45s cubic-bezier(.3,1.25,.4,1)}
+body.dark .dock-pill{background:#ffffff}
+.dock a{position:relative;z-index:1;text-decoration:none;color:inherit;font-weight:700;font-size:.84rem;
+  padding:.58rem 1rem;border-radius:999px;display:inline-flex;align-items:center;gap:.42rem;white-space:nowrap;
+  transition:color .3s,transform .25s cubic-bezier(.22,1,.36,1)}
+.dock a .dock-ic{font-size:.95rem;line-height:1}
+.dock a:hover{transform:translateY(-2px)}
+.dock a.act{color:#141310}
+@media(max-width:640px){
+  .dock{bottom:12px;padding:5px}
+  .dock a{padding:.55rem .72rem;font-size:.78rem}
+  .dock a .dock-label{display:none}
+  .dock a.act .dock-label{display:inline}
+  .dock-pill{top:5px;height:calc(100% - 10px)}
+}
+/* back-to-top + toast minggir dari dock */
+.back-top{bottom:96px}
+.toast{bottom:104px}
+@media(max-width:640px){.back-top{bottom:88px}.toast{bottom:96px}}
+@media(prefers-reduced-motion:reduce){
+  nav,.mega-panel,.mega-backdrop,.dd-menu,.dd-panel,.dock-pill,.dock a,.expand-btn{transition:none}
+  nav.nav-hidden{transform:none;opacity:1;pointer-events:auto}
+  .navlinks,.navlinks>*{transition:none}
+}
 </style>
 </head>
 <body>
-<nav aria-label="Navigasi utama">
-  <a class="brand" href="#atas">M<b>.</b>FARHANUDIN</a>
+<div class="mega-backdrop" id="megaBackdrop" aria-hidden="true"></div>
+<nav aria-label="Navigasi utama" id="mainNav">
+  <span class="brand-wrap"><a class="brand" href="#atas">M<b>.</b>FARHANUDIN</a><button class="expand-btn" id="expandBtn" type="button" aria-label="Buka overview navigasi" aria-expanded="false" aria-controls="megaPanel"><span class="ex-chev" aria-hidden="true">▾</span></button></span>
   <div class="navlinks" id="navLinks">
-    <a href="#efek">Efek</a><a href="#project">Project</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><span class="dd-wrap"><button class="dd-btn" id="ddBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddMenu">Lainnya <span class="dd-chev" aria-hidden="true">▾</span></button><span class="dd-menu" id="ddMenu" role="menu" aria-label="Tautan lain"><span class="dd-label">Jelajah</span><a class="dd-item" role="menuitem" href="#project">Project <small>6 live</small></a><a class="dd-item" role="menuitem" href="#pengalaman">Pengalaman <small>2020—</small></a><a class="dd-item" role="menuitem" href="https://hangxn.github.io/" target="_blank" rel="noopener">Portofolio 01 <small>Arch rice</small></a><a class="dd-item" role="menuitem" href="https://github.com/hangxn" target="_blank" rel="noopener">GitHub <small>@hangxn</small></a><a class="dd-item" role="menuitem" href="mailto:bisnis.farhanhgood@gmail.com">Email <small>bisnis</small></a></span></span><button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap terang"><span class="moon">☾ Gelap</span><span class="sun">☀ Terang</span><span class="switch-track" aria-hidden="true"></span></button>
+    <a href="#efek">Efek</a><a href="#project">Project</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><span class="dd-wrap"><button class="dd-btn" id="ddBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddMenu">Lainnya <span class="dd-chev" aria-hidden="true">▾</span></button><span class="dd-menu" id="ddMenu" role="menu" aria-label="Tautan lain"><span class="dd-tabs" role="tablist" aria-label="Kategori tautan"><button class="dd-tab" id="ddTabJelajah" type="button" role="tab" aria-selected="true" aria-controls="ddPanelJelajah">Jelajah</button><button class="dd-tab" id="ddTabTautan" type="button" role="tab" aria-selected="false" aria-controls="ddPanelTautan" tabindex="-1">Tautan</button></span><span class="dd-panels"><span class="dd-panel active" id="ddPanelJelajah" role="tabpanel" aria-labelledby="ddTabJelajah"><a class="dd-item" role="menuitem" href="#project">Project <small>6 live</small></a><a class="dd-item" role="menuitem" href="#pengalaman">Pengalaman <small>2020—</small></a><a class="dd-item" role="menuitem" href="#kontak-cepat">Kontak cepat <small>pesan</small></a></span><span class="dd-panel" id="ddPanelTautan" role="tabpanel" aria-labelledby="ddTabTautan"><a class="dd-item" role="menuitem" href="https://hangxn.github.io/" target="_blank" rel="noopener">Portofolio 01 <small>Arch rice</small></a><a class="dd-item" role="menuitem" href="https://github.com/hangxn" target="_blank" rel="noopener">GitHub <small>@hangxn</small></a><a class="dd-item" role="menuitem" href="mailto:bisnis.farhanhgood@gmail.com">Email bisnis <small>kirim</small></a><a class="dd-item" role="menuitem" href="https://github.com/hangxn/han-launcher/releases" target="_blank" rel="noopener">Han Launcher <small>APK</small></a></span></span></span></span><button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap terang"><span class="moon">☾ Gelap</span><span class="sun">☀ Terang</span><span class="switch-track" aria-hidden="true"></span></button>
   </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span class="lines"><i></i><i></i><i></i></span></button>
+<div class="mega-panel" id="megaPanel" role="region" aria-label="Overview portofolio">
+    <div class="mega-grid">
+      <a class="mega-item" href="#efek"><small>01 · Efek</small><b>Efek Web</b><span>Particle portrait, liquid distortion, gravity headline, dan kawan-kawannya.</span></a>
+      <a class="mega-item" href="#project"><small>02 · Project</small><b>Project Live</b><span>GEBUKARA, Han Launcher, indxgams, LINTARA, TRENDARA. Semua bisa dibuka.</span></a>
+      <a class="mega-item" href="#pengalaman"><small>03 · Kerja</small><b>Pengalaman</b><span>Teknisi HP sampai waiter, sambil belajar ngoding sendiri malam hari.</span></a>
+      <a class="mega-item" href="#kontak-cepat"><small>04 · Kontak</small><b>Kontak Cepat</b><span>Email, GitHub, atau kirim pesan langsung dari halaman ini.</span></a>
+    </div>
+    <div class="mega-foot"><span>Muhamad Farhanudin · Bogor</span><span>6 project live · 10 efek · 7 motion</span></div>
+  </div>
 </nav>
 
 <header class="hero" id="atas">
@@ -1099,6 +1207,7 @@ body.dark .back-top{background:#ffffff;color:#000000;border-color:#ffffff;box-sh
     <feDisplacementMap id="liquidDisp" in="SourceGraphic" in2="noise" scale="0"/>
   </filter>
 </svg>
+<nav class="dock" id="dock" aria-label="Navigasi bawah"><span class="dock-pill" id="dockPill" aria-hidden="true"></span><a href="#atas" data-dock="atas" class="act"><span class="dock-ic" aria-hidden="true">⌂</span><span class="dock-label">Atas</span></a><a href="#efek" data-dock="efek"><span class="dock-ic" aria-hidden="true">✦</span><span class="dock-label">Efek</span></a><a href="#project" data-dock="project"><span class="dock-ic" aria-hidden="true">▦</span><span class="dock-label">Project</span></a><a href="#kontak-cepat" data-dock="kontak"><span class="dock-ic" aria-hidden="true">✉</span><span class="dock-label">Kontak</span></a></nav>
 <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <script>
 (function(){
@@ -1805,11 +1914,11 @@ refreshBtn.addEventListener("click",()=>{
   /* 2 Dropdown: klik, keyboard, klik luar, Escape */
   var ddBtn=document.getElementById("ddBtn"), ddMenu=document.getElementById("ddMenu");
   if(ddBtn&&ddMenu){
-    var items=[].slice.call(ddMenu.querySelectorAll(".dd-item"));
+    function getItems(){return [].slice.call(ddMenu.querySelectorAll(".dd-panel.active .dd-item"));} var items=getItems();
     function ddOpen(open,focusFirst){
       ddMenu.classList.toggle("open",open);
       ddBtn.setAttribute("aria-expanded",open?"true":"false");
-      if(open&&focusFirst&&items.length) items[0].focus();
+      items=getItems(); if(open&&focusFirst&&items.length) items[0].focus();
     }
     function ddIsOpen(){ return ddMenu.classList.contains("open"); }
     ddBtn.addEventListener("click",function(e){ e.stopPropagation(); ddOpen(!ddIsOpen(),false); });
@@ -1818,7 +1927,7 @@ refreshBtn.addEventListener("click",()=>{
       if(e.key==="Escape") ddOpen(false,false);
     });
     ddMenu.addEventListener("keydown",function(e){
-      var i=items.indexOf(document.activeElement);
+      items=getItems(); var i=items.indexOf(document.activeElement);
       if(e.key==="Escape"){ e.preventDefault(); ddOpen(false,false); ddBtn.focus(); }
       else if(e.key==="ArrowDown"){ e.preventDefault(); items[(i+1)%items.length].focus(); }
       else if(e.key==="ArrowUp"){ e.preventDefault(); items[(i-1+items.length)%items.length].focus(); }
@@ -1882,6 +1991,139 @@ refreshBtn.addEventListener("click",()=>{
       shown=false; dot.style.opacity="0"; ring.style.opacity="0";
     });
   }
+})();
+</script>
+
+<script>
+/* ===== nav-pack-v1 ===== */
+(function(){
+  var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav=document.getElementById("mainNav");
+  var navLinks=document.getElementById("navLinks");
+  var menuBtn=document.getElementById("menuBtn");
+  /* 2 Expanding Header */
+  var expandBtn=document.getElementById("expandBtn"), mega=document.getElementById("megaPanel"),
+      backdrop=document.getElementById("megaBackdrop");
+  function megaOpen(open){
+    if(!mega) return;
+    mega.classList.toggle("open",open);
+    backdrop.classList.toggle("open",open);
+    expandBtn.setAttribute("aria-expanded",open?"true":"false");
+    if(open) nav.classList.remove("nav-hidden");
+  }
+  function megaIsOpen(){ return mega&&mega.classList.contains("open"); }
+  if(expandBtn){
+    expandBtn.addEventListener("click",function(e){ e.stopPropagation(); megaOpen(!megaIsOpen()); });
+    backdrop.addEventListener("click",function(){ megaOpen(false); });
+    mega.querySelectorAll("a").forEach(function(a){ a.addEventListener("click",function(){ megaOpen(false); }); });
+  }
+  /* 1 Morphing dropdown tabs: container morph ukuran + panel crossfade */
+  var ddMenu=document.getElementById("ddMenu");
+  var tabs=[].slice.call(document.querySelectorAll(".dd-tab"));
+  function ddSwitch(tab,focus){
+    if(!ddMenu||tab.getAttribute("aria-selected")==="true") { if(focus) tab.focus(); return; }
+    var fromLeft=tabs.indexOf(tab)===0;
+    var curH=ddMenu.offsetHeight, curW=ddMenu.offsetWidth;
+    tabs.forEach(function(t){
+      var on=t===tab;
+      t.setAttribute("aria-selected",on?"true":"false");
+      t.tabIndex=on?0:-1;
+      var panel=document.getElementById(t.getAttribute("aria-controls"));
+      panel.classList.toggle("active",on);
+      panel.classList.toggle("from-left",on&&fromLeft);
+    });
+    if(!RM&&curH){
+      ddMenu.style.width=curW+"px"; ddMenu.style.height=curH+"px";
+      requestAnimationFrame(function(){
+        ddMenu.style.width=(tab.id==="ddTabTautan"?262:228)+"px";
+        ddMenu.style.height="auto";
+        var target=ddMenu.scrollHeight;
+        ddMenu.style.height=curH+"px";
+        requestAnimationFrame(function(){ ddMenu.style.height=target+"px"; });
+        setTimeout(function(){ ddMenu.style.height=""; },420);
+      });
+    }
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(tab,i){
+    tab.addEventListener("click",function(e){ e.stopPropagation(); ddSwitch(tab,false); });
+    tab.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+        e.preventDefault();
+        ddSwitch(tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length],true);
+      }
+    });
+  });
+  /* 4 Drawer mobile: tutup klik luar + Escape */
+  function drawerClose(){
+    if(navLinks.classList.contains("open")){
+      navLinks.classList.remove("open"); menuBtn.classList.remove("on");
+      menuBtn.setAttribute("aria-expanded","false");
+    }
+  }
+  document.addEventListener("click",function(e){
+    if(innerWidth<=640&&navLinks.classList.contains("open")&&!nav.contains(e.target)) drawerClose();
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape") return;
+    if(megaIsOpen()){ megaOpen(false); expandBtn.focus(); }
+    drawerClose();
+  });
+  if(menuBtn) menuBtn.setAttribute("aria-controls","navLinks");
+  /* 3 Reveal nav + frosted pas scroll */
+  var lastY=scrollY, ticking=false;
+  function onScrollNav(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(function(){
+      var y=scrollY;
+      nav.classList.toggle("scrolled",y>80);
+      var busy=megaIsOpen()||navLinks.classList.contains("open")||
+        (ddMenu&&ddMenu.classList.contains("open"))||nav.contains(document.activeElement);
+      if(!RM&&!busy){
+        if(y>160&&y-lastY>6) nav.classList.add("nav-hidden");
+        else if(lastY-y>4||y<=160) nav.classList.remove("nav-hidden");
+      } else nav.classList.remove("nav-hidden");
+      lastY=y; ticking=false;
+    });
+  }
+  addEventListener("scroll",onScrollNav,{passive:true}); onScrollNav();
+  nav.addEventListener("focusin",function(){ nav.classList.remove("nav-hidden"); });
+  /* 5 Bottom dock: active pill meluncur ikut section */
+  var dock=document.getElementById("dock"), pill=document.getElementById("dockPill");
+  var dockLinks=[].slice.call(dock.querySelectorAll("a[data-dock]"));
+  function movePill(link){
+    if(!link) return;
+    pill.style.width=link.offsetWidth+"px";
+    pill.style.transform="translateX("+link.offsetLeft+"px)";
+  }
+  function setActive(key){
+    var link=null;
+    dockLinks.forEach(function(a){
+      var on=a.getAttribute("data-dock")===key;
+      a.classList.toggle("act",on);
+      if(on){ link=a; a.setAttribute("aria-current","true"); } else a.removeAttribute("aria-current");
+    });
+    movePill(link);
+  }
+  var spyMap=[["atas","atas"],["efek","efek"],["project","project"],["pengalaman","project"],["kontak","kontak"],["kontak-cepat","kontak"]];
+  var spyTick=false;
+  function spy(){
+    if(spyTick) return; spyTick=true;
+    requestAnimationFrame(function(){
+      var mid=scrollY+innerHeight*.42, current="atas";
+      spyMap.forEach(function(pair){
+        var el=document.getElementById(pair[0]);
+        if(el&&(el.getBoundingClientRect().top+scrollY)<=mid) current=pair[1];
+      });
+      setActive(current); spyTick=false;
+    });
+  }
+  addEventListener("scroll",spy,{passive:true});
+  addEventListener("resize",function(){ spy(); movePill(dock.querySelector("a.act")); },{passive:true});
+  dockLinks.forEach(function(a){
+    a.addEventListener("click",function(){ setActive(a.getAttribute("data-dock")); });
+  });
+  spy(); setTimeout(spy,400); setTimeout(function(){ movePill(dock.querySelector("a.act")); },900);
 })();
 </script>
 </body>
