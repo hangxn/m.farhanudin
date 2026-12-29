@@ -648,13 +648,99 @@ body.dark .logo-cover.go{animation-name:lc-bg-dark}
   .reveal.clip-reveal,.reveal.diag-reveal{clip-path:none;transition:none}
   .sweep,.stack-wrap,.logo-cover{display:none!important}
 }
+
+/* ===== effects-pack-v1: hover, dropdown, cursor, smooth, back-to-top ===== */
+html{scroll-padding-top:96px}
+/* 1 Hover Feedback: micro-interaction taktil, cuma pointer beneran */
+@media(hover:hover) and (pointer:fine){
+  .btn,.ui-pill,.chip-btn,.brand,.navlinks a,.theme-btn,.menu-btn,.seg button,.stepper button,.dd-btn,.dd-item{
+    transition:transform .25s cubic-bezier(.22,1,.36,1),background .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1),box-shadow .25s cubic-bezier(.22,1,.36,1),border-color .25s}
+  .btn:hover,.ui-pill:hover,.chip-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 24px rgba(20,19,16,.22)}
+  .brand:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 24px rgba(20,19,16,.28)}
+  .navlinks a:hover,.theme-btn:hover,.dd-btn:hover{transform:translateY(-1px)}
+  .seg button:hover,.stepper button:hover{transform:scale(1.06)}
+  .btn:active,.ui-pill:active,.chip-btn:active,.brand:active{transform:scale(.97);box-shadow:none}
+  .card{transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s cubic-bezier(.22,1,.36,1),border-color .28s}
+  .card:hover{transform:translate(-3px,-5px);box-shadow:10px 12px 0 var(--cobalt)}
+  body.dark .card:hover{box-shadow:10px 12px 0 #ffffff}
+  .card .go{display:inline-block;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .card:hover .go{transform:translateX(5px)}
+  .ui-pill svg,.bookmark svg{transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .ui-pill:hover svg{transform:scale(1.12)}
+  .bookmark:hover{box-shadow:0 8px 20px rgba(0,0,0,.35)}
+}
+/* 2 Dropdown Menu di nav */
+.dd-wrap{position:relative;display:inline-flex}
+.dd-btn{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;font-size:.88rem;
+  padding:.5rem .85rem;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
+.dd-btn:hover,.dd-btn[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+body.dark .dd-btn:hover,body.dark .dd-btn[aria-expanded="true"]{background:#ffffff;color:#000000}
+.dd-btn .dd-chev{display:inline-block;transition:transform .25s cubic-bezier(.22,1,.36,1);font-size:.7em}
+.dd-btn[aria-expanded="true"] .dd-chev{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:calc(100% + 12px);right:0;min-width:228px;background:var(--card);color:var(--ink);
+  border:2px solid var(--ink);border-radius:18px;padding:8px;box-shadow:8px 8px 0 var(--cobalt);z-index:80;
+  opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;
+  transition:opacity .25s cubic-bezier(.22,1,.36,1),transform .25s cubic-bezier(.22,1,.36,1),visibility .25s}
+body.dark .dd-menu{border-color:#ffffff;box-shadow:8px 8px 0 #ffffff}
+.dd-menu.open{opacity:1;visibility:visible;transform:none}
+.dd-menu .dd-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:.5rem .8rem .3rem}
+.dd-item{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;font-weight:600;
+  font-size:.92rem;padding:.62rem .8rem;border-radius:12px;color:inherit}
+.dd-item:hover,.dd-item:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+body.dark .dd-item:hover,body.dark .dd-item:focus-visible{background:#ffffff;color:#000000}
+.dd-item small{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;opacity:.65;text-transform:uppercase}
+@media(max-width:640px){
+  .dd-wrap{display:block}
+  .dd-btn{width:100%;justify-content:space-between;padding:.65rem .8rem;font-size:.88rem}
+  .dd-menu{position:static;min-width:0;box-shadow:none;border:1px solid var(--line);margin-top:6px;display:none}
+  .dd-menu.open{display:block}
+}
+/* 3 Custom Cursor: dot + ring lerp, cuma mouse */
+.cursor-dot,.cursor-ring{position:fixed;top:0;left:0;pointer-events:none;border-radius:50%;opacity:0;will-change:transform}
+.cursor-dot{width:8px;height:8px;background:var(--cobalt);z-index:402}
+.cursor-ring{width:36px;height:36px;border:1.8px solid var(--cobalt);z-index:401;display:grid;place-items:center;
+  transition:width .25s cubic-bezier(.22,1,.36,1),height .25s cubic-bezier(.22,1,.36,1),background .25s,border-color .25s,opacity .2s}
+.cursor-ring .cursor-label{font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:0;transition:opacity .2s}
+body.dark .cursor-dot{background:#ffffff}
+body.dark .cursor-ring{border-color:#ffffff}
+.cursor-ring.is-link{width:56px;height:56px;background:rgba(36,56,255,.12);border-color:var(--orange)}
+body.dark .cursor-ring.is-link{background:rgba(255,255,255,.14);border-color:#ffffff}
+.cursor-ring.is-view{width:74px;height:74px;background:var(--ink);border-color:var(--ink);color:var(--paper)}
+body.dark .cursor-ring.is-view{background:#ffffff;border-color:#ffffff;color:#000000}
+.cursor-ring.is-view .cursor-label{opacity:1}
+.cursor-ring.is-down{width:26px;height:26px}
+.cursor-ring.is-text,.cursor-dot.is-text{opacity:0!important}
+body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor .card{cursor:none}
+body.has-cursor input,body.has-cursor textarea,body.has-cursor .g-letter,body.has-cursor #particleCanvas{cursor:auto}
+body.has-cursor input[type=range]{cursor:ew-resize}
+body.has-cursor .g-letter{cursor:grab}
+body.has-cursor .g-letter:active{cursor:grabbing}
+body.has-cursor #particleCanvas{cursor:crosshair}
+@media(hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none!important}}
+/* 5 Back to Top */
+.back-top{position:fixed;right:18px;bottom:18px;z-index:120;width:54px;height:54px;border-radius:50%;
+  border:2px solid var(--ink);background:var(--lime);color:#141310;font-size:1.35rem;font-weight:900;cursor:pointer;
+  display:grid;place-items:center;box-shadow:5px 5px 0 var(--ink);
+  opacity:0;visibility:hidden;transform:translateY(18px) scale(.92);pointer-events:none;
+  transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),visibility .3s,box-shadow .25s}
+.back-top.show{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px);box-shadow:7px 8px 0 var(--ink)}
+.back-top:active{transform:scale(.94)}
+body.dark .back-top{background:#ffffff;color:#000000;border-color:#ffffff;box-shadow:5px 5px 0 rgba(255,255,255,.35)}
+@media(max-width:640px){.back-top{right:14px;bottom:14px;width:50px;height:50px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor-dot,.cursor-ring{display:none!important}
+  .dd-menu,.back-top{transition:none}
+  .btn,.ui-pill,.chip-btn,.brand,.card,.card .go{transition:none}
+}
 </style>
 </head>
 <body>
 <nav aria-label="Navigasi utama">
   <a class="brand" href="#atas">M<b>.</b>FARHANUDIN</a>
   <div class="navlinks" id="navLinks">
-    <a href="#efek">Efek</a><a href="#project">Project</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap terang"><span class="moon">☾ Gelap</span><span class="sun">☀ Terang</span><span class="switch-track" aria-hidden="true"></span></button>
+    <a href="#efek">Efek</a><a href="#project">Project</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><span class="dd-wrap"><button class="dd-btn" id="ddBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddMenu">Lainnya <span class="dd-chev" aria-hidden="true">▾</span></button><span class="dd-menu" id="ddMenu" role="menu" aria-label="Tautan lain"><span class="dd-label">Jelajah</span><a class="dd-item" role="menuitem" href="#project">Project <small>6 live</small></a><a class="dd-item" role="menuitem" href="#pengalaman">Pengalaman <small>2020—</small></a><a class="dd-item" role="menuitem" href="https://hangxn.github.io/" target="_blank" rel="noopener">Portofolio 01 <small>Arch rice</small></a><a class="dd-item" role="menuitem" href="https://github.com/hangxn" target="_blank" rel="noopener">GitHub <small>@hangxn</small></a><a class="dd-item" role="menuitem" href="mailto:bisnis.farhanhgood@gmail.com">Email <small>bisnis</small></a></span></span><button class="theme-btn" id="themeBtn" type="button" aria-label="Ganti mode gelap terang"><span class="moon">☾ Gelap</span><span class="sun">☀ Terang</span><span class="switch-track" aria-hidden="true"></span></button>
   </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><span class="lines"><i></i><i></i><i></i></span></button>
 </nav>
@@ -1013,6 +1099,7 @@ body.dark .logo-cover.go{animation-name:lc-bg-dark}
     <feDisplacementMap id="liquidDisp" in="SourceGraphic" in2="noise" scale="0"/>
   </filter>
 </svg>
+<button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
 <script>
 (function(){
 "use strict";
@@ -1708,6 +1795,93 @@ refreshBtn.addEventListener("click",()=>{
     });
   });
 })();
+})();
+</script>
+
+<script>
+/* ===== effects-pack-v1 ===== */
+(function(){
+  var RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* 2 Dropdown: klik, keyboard, klik luar, Escape */
+  var ddBtn=document.getElementById("ddBtn"), ddMenu=document.getElementById("ddMenu");
+  if(ddBtn&&ddMenu){
+    var items=[].slice.call(ddMenu.querySelectorAll(".dd-item"));
+    function ddOpen(open,focusFirst){
+      ddMenu.classList.toggle("open",open);
+      ddBtn.setAttribute("aria-expanded",open?"true":"false");
+      if(open&&focusFirst&&items.length) items[0].focus();
+    }
+    function ddIsOpen(){ return ddMenu.classList.contains("open"); }
+    ddBtn.addEventListener("click",function(e){ e.stopPropagation(); ddOpen(!ddIsOpen(),false); });
+    ddBtn.addEventListener("keydown",function(e){
+      if(e.key==="ArrowDown"||e.key==="Enter"||e.key===" "){ e.preventDefault(); ddOpen(true,true); }
+      if(e.key==="Escape") ddOpen(false,false);
+    });
+    ddMenu.addEventListener("keydown",function(e){
+      var i=items.indexOf(document.activeElement);
+      if(e.key==="Escape"){ e.preventDefault(); ddOpen(false,false); ddBtn.focus(); }
+      else if(e.key==="ArrowDown"){ e.preventDefault(); items[(i+1)%items.length].focus(); }
+      else if(e.key==="ArrowUp"){ e.preventDefault(); items[(i-1+items.length)%items.length].focus(); }
+      else if(e.key==="Home"){ e.preventDefault(); items[0].focus(); }
+      else if(e.key==="End"){ e.preventDefault(); items[items.length-1].focus(); }
+      else if(e.key==="Tab"){ ddOpen(false,false); }
+    });
+    items.forEach(function(a){ a.addEventListener("click",function(){ ddOpen(false,false); }); });
+    document.addEventListener("click",function(e){
+      if(ddIsOpen()&&!ddMenu.contains(e.target)&&e.target!==ddBtn&&!ddBtn.contains(e.target)) ddOpen(false,false);
+    });
+  }
+  /* 5 Back to Top: muncul lewat 350px, klik balik halus */
+  var backTop=document.getElementById("backTop");
+  if(backTop){
+    var ticking=false;
+    function onScroll(){
+      if(ticking) return; ticking=true;
+      requestAnimationFrame(function(){
+        backTop.classList.toggle("show",window.scrollY>350);
+        ticking=false;
+      });
+    }
+    addEventListener("scroll",onScroll,{passive:true}); onScroll();
+    backTop.addEventListener("click",function(){
+      window.scrollTo({top:0,behavior:RM?"auto":"smooth"});
+    });
+  }
+  /* 3 Custom Cursor: dot + ring lerp, mati di sentuh/reduced-motion */
+  var fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if(fine&&!RM){
+    var dot=document.createElement("div"); dot.className="cursor-dot"; dot.setAttribute("aria-hidden","true");
+    var ring=document.createElement("div"); ring.className="cursor-ring"; ring.setAttribute("aria-hidden","true");
+    ring.innerHTML='<span class="cursor-label">Lihat</span>';
+    document.body.appendChild(ring); document.body.appendChild(dot);
+    document.body.classList.add("has-cursor");
+    var mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,shown=false;
+    addEventListener("mousemove",function(e){
+      mx=e.clientX; my=e.clientY;
+      if(!shown){ shown=true; rx=mx; ry=my; dot.style.opacity="1"; ring.style.opacity="1"; }
+      dot.style.transform="translate("+(mx-4)+"px,"+(my-4)+"px)";
+    },{passive:true});
+    (function loop(){
+      rx+=(mx-rx)*.16; ry+=(my-ry)*.16;
+      var half=ring.offsetWidth/2;
+      ring.style.transform="translate("+(rx-half)+"px,"+(ry-half)+"px)";
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener("mouseover",function(e){
+      var t=e.target;
+      var text=t.closest&&t.closest("input,textarea");
+      dot.classList.toggle("is-text",!!text); ring.classList.toggle("is-text",!!text);
+      var view=t.closest&&t.closest(".card .thumb,.hero-photo,.ba")&&!(t.closest&&t.closest(".bookmark"));
+      var link=t.closest&&t.closest("a,button,.g-letter,[role=menuitem]");
+      ring.classList.toggle("is-view",!!view);
+      ring.classList.toggle("is-link",!!link&&!view);
+    },{passive:true});
+    addEventListener("mousedown",function(){ ring.classList.add("is-down"); },{passive:true});
+    addEventListener("mouseup",function(){ ring.classList.remove("is-down"); },{passive:true});
+    document.documentElement.addEventListener("mouseleave",function(){
+      shown=false; dot.style.opacity="0"; ring.style.opacity="0";
+    });
+  }
 })();
 </script>
 </body>
