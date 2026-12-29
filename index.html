@@ -584,6 +584,9 @@ body:not(.dark) .remember.on .check-box{background:var(--cobalt);border-color:va
 body:not(.dark) .toast{background:var(--ink);color:var(--lime)}
 body:not(.dark) ::selection{background:var(--lime);color:var(--ink)}
 
+
+.ba-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}
+.ba-after,.ba-before{padding:0}
 </style>
 </head>
 <body>
@@ -663,27 +666,20 @@ body:not(.dark) ::selection{background:var(--lime);color:var(--ink)}
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <span class="tag">Efek 02 · Before / After Hero</span>
-        <h2>Dari sketsa<br>jadi nyata.</h2>
+        <span class="tag">Efek 02 · Before / After</span>
+        <h2>Satu aplikasi,<br>dua mode.</h2>
       </div>
-      <p class="lead">Geser garis tengahnya. Kiri masih wireframe abu-abu, kanan hasil akhirnya. Begitu juga cara saya kerja: mulai kasar, poles sampai berani dirilis.</p>
+      <p class="lead">Ini LINTARA beneran, bukan gambar contoh. Geser garisnya buat bandingin mode gelap dan mode terang dari aplikasi yang sama. Tema yang enak dilihat di dua-duanya itu bagian dari kerjaan saya.</p>
     </div>
     <div class="ba reveal" id="ba" style="--split:50%">
-      <div class="ba-layer ba-after">
-        <span class="ba-kicker">Sesudah · hasil akhir</span>
-        <h3>Berani<br>dirilis.</h3>
-        <p>Warna tegas, tipografi besar, satu pesan yang langsung kebaca dalam tiga detik.</p>
-      </div>
-      <div class="ba-layer ba-before" aria-hidden="true">
-        <div class="wire bar">nav / logo ........ menu</div>
-        <div class="wire title">judul besar di sini<br><small>subjudul menyusul</small></div>
-        <div class="wire row"><div>tombol</div><div>tombol</div><div>gambar</div></div>
-      </div>
-      <span class="ba-label l">Sebelum</span>
-      <span class="ba-label r">Sesudah</span>
+      <div class="ba-layer ba-after"><img src="assets/proj-lintara.webp" alt="LINTARA mode terang" loading="lazy"></div>
+      <div class="ba-layer ba-before" aria-hidden="true"><img src="assets/proj-lintara-dark.webp" alt="" loading="lazy"></div>
+      <span class="ba-label l">Mode gelap</span>
+      <span class="ba-label r">Mode terang</span>
       <div class="ba-handle"><div class="ba-knob">↔</div></div>
-      <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Geser perbandingan sebelum dan sesudah">
+      <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Geser perbandingan mode gelap dan terang LINTARA">
     </div>
+    <p style="margin-top:18px"><a class="btn ghost" href="https://hangxn.github.io/lintara/" target="_blank" rel="noopener">Coba LINTARA langsung ↗</a></p>
   </div>
 </section>
 
