@@ -14,9 +14,14 @@ Portofolio kedua Muhamad Farhanudin (Bogor), terpisah dari portofolio pertama di
 9. **Infinite Zoom** — section bersarang yang di-zoom masuk sampai kontak
 10. **Split-Flap Headline** — kata berganti seperti papan keberangkatan
 
-Plus mode gelap/terang (tombol di nav, tersimpan) dan ruangan **UI Moments**:
-36 micro-interactions hitam-putih yang dibuka lewat pintu masuk di halaman
-(overlay fullscreen, bukan section scroll ke bawah), semua tile bisa diketuk.
+Warna hitam-putih menyesuaikan mode: terang = putih, gelap = hitam, termasuk
+background foto dan semua aset efek. Mode tersimpan di browser.
+
+Tombol micro-interactions dipakai sebagai kontrol asli website: switch mode
+gelap, menu hamburger, Like, Follow GitHub, play/pause marquee, slider
+gravitasi, search project, segmented Grid/List, stepper ukuran teks, bookmark
+project, Copy email, Download kontak (vCard), kirim pesan + Remember draft,
+Thumbs Up, Notify, dan Reset.
 
 Satu file `index.html` + folder `assets/`, tanpa build step. Buka langsung atau
 serve folder ini. Live: https://hangxn.github.io/m.farhanudin/
